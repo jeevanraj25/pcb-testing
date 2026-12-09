@@ -1,0 +1,79 @@
+@import "tailwindcss";
+
+@theme {
+  --color-pcbs-dark: #191818;
+  --color-pcbs-darker: #0a0a0a;
+  --color-pcbs-surface: #252424;
+  --color-pcbs-card-dark: #323334;
+  --color-pcbs-yellow: #ffdd00;
+  --color-pcbs-yellow-hover: #ffc700;
+  --color-pcbs-yellow-soft: #fffc69;
+  --color-pcbs-cream: #f7f7f5;
+  --color-pcbs-sand: #f2f2f2;
+  --color-pcbs-sand-deep: #e8e8e4;
+  --color-pcbs-ink: #181818;
+  --color-pcbs-muted: #58595b;
+  --color-pcbs-silver: #97989b;
+  --font-sans: "Plus Jakarta Sans", "IBM Plex Sans Arabic", ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: #f7f7f5;
+    color: #181818;
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background-color: #ffdd00;
+    color: #181818;
+  }
+}
+
+/* Subtle architectural grid texture for dark enterprise sections */
+.bg-architectural-grid {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+.bg-architectural-grid-light {
+  background-image:
+    linear-gradient(to right, rgba(24, 24, 24, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(24, 24, 24, 0.035) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+/* Modern Mills underline sweep */
+.mm-underline {
+  position: relative;
+}
+
+.mm-underline::after {
+  content: "";
+  position: absolute;
+  inset-inline-start: 0;
+  bottom: -3px;
+  width: 100%;
+  height: 1.5px;
+  background-color: currentColor;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.4s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+[dir="rtl"] .mm-underline::after {
+  transform-origin: right center;
+}
+
+.mm-underline:hover::after,
+.mm-underline:focus-visible::after {
+  transform: scaleX(1);
+}
